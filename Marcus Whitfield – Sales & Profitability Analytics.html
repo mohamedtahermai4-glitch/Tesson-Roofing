@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marcus Whitfield – Sales &amp; Profitability Analytics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Condensed:wght@600;700&amp;display=swap">
+<style>
+:root{--bg:#eef1f3;--card:#fff;--ink:#1c2b36;--mute:#5b6b77;--line:#d3dbe0;--acc:#2f6f9f;--bad:#b4472f;--good:#2e7d5b;--bar:#2f6f9f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181e;--card:#18232b;--ink:#e6edf1;--mute:#93a4b0;--line:#2a3944;--acc:#6fb0dc;--bad:#e5836b;--good:#6cc59b;--bar:#4f93c3;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10181e;--card:#18232b;--ink:#e6edf1;--mute:#93a4b0;--line:#2a3944;--acc:#6fb0dc;--bad:#e5836b;--good:#6cc59b;--bar:#4f93c3;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,"Segoe UI",Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;letter-spacing:.2px;margin:0}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.02}
+h2{font-size:28px;margin-bottom:4px}
+p{margin:.3em 0 1em;max-width:70ch}
+.who{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;border-bottom:3px solid var(--ink);padding-bottom:20px;margin-bottom:34px}
+.who dl{display:grid;grid-template-columns:auto auto;gap:2px 14px;margin:0;font-size:14px}
+.who dt{color:var(--mute)}.who dd{margin:0;font-weight:500}
+@media(max-width:640px){.who{grid-template-columns:1fr}}
+section{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 20px;margin-bottom:26px}
+.sub{color:var(--mute);margin-bottom:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:560px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.funnel{display:grid;gap:8px;margin:10px 0 16px}
+.f{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}
+.f .bar{height:34px;background:var(--bar);border-radius:3px;color:#fff;display:flex;align-items:center;padding:0 10px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.f.leak .bar{background:var(--bad)}
+.drop{grid-column:2;font-size:13px;color:var(--mute);margin-top:-4px}
+.drop b{color:var(--bad)}
+@media(max-width:560px){.f{grid-template-columns:1fr}.drop{grid-column:1}}
+.note{border-left:4px solid var(--bad);padding:6px 12px;background:var(--bg);margin:6px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
+.chips button{font:inherit;font-size:13.5px;padding:4px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.best{color:var(--good);font-weight:600}.worst{color:var(--bad);font-weight:600}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.5;margin:14px 0 0}
+.inline{display:flex;align-items:center;gap:8px}
+.tbar{height:10px;border-radius:2px;background:var(--bar);display:inline-block}
+</style>
+</head>
+<body>
+<main>
+<header class="who">
+ <div>
+  <h1>Marcus Whitfield</h1>
+  <p style="margin:6px 0 0">Sales &amp; profitability analyst for residential roofing. Three working proofs from Summit Ridge Roofing, sample data, Jan–Nov 2026.</p>
+ </div>
+ <dl>
+  <dt>Email</dt><dd>marcus.whitfield@summitridgeroofing.com</dd>
+  <dt>Based in</dt><dd>Dallas, TX</dd>
+  <dt>Time zone</dt><dd>Central Time (CST, UTC−6)</dd>
+  <dt>Phone</dt><dd>(214) 555-0147</dd>
+ </dl>
+</header>
+
+<section id="funnel">
+ <h2>1. Lead conversion funnel</h2>
+ <p class="sub">From first phone call to a signed, paid contract.</p>
+ <div class="funnel" id="fun"></div>
+ <div class="note" id="funnote"></div>
+ <h3 style="margin:0;font-size:17px">Recent leads</h3>
+ <div class="chips" id="chips" role="group" aria-label="Filter leads by stage"></div>
+ <div class="scroll"><table>
+  <thead><tr><th>Name</th><th>Email</th><th>City</th><th>Called</th><th>Stage reached</th></tr></thead>
+  <tbody id="leads"></tbody>
+ </table></div>
+</section>
+
+<section id="roi">
+ <h2>2. Marketing ROI by channel</h2>
+ <p class="sub">Ad spend tied to signed contracts, not clicks. Average contract value: $14,200.</p>
+ <div class="scroll"><table>
+  <thead><tr><th>Channel</th><th class="n">Spend</th><th class="n">Leads</th><th class="n">Contracts</th><th class="n">Cost per contract</th><th class="n">Revenue per $1</th></tr></thead>
+  <tbody id="roirows"></tbody>
+ </table></div>
+ <div class="note" id="roinote"></div>
+</section>
+
+<section id="jobs">
+ <h2>3. Job profitability</h2>
+ <p class="sub">Estimated cost against actual cost after the crew finished. Sorted by margin.</p>
+ <div class="scroll"><table>
+  <thead><tr><th>Roof type</th><th class="n">Jobs</th><th class="n">Avg price</th><th class="n">Est. cost</th><th class="n">Actual cost</th><th class="n">Overrun</th><th class="n">Margin</th><th>Margin</th></tr></thead>
+  <tbody id="jobrows"></tbody>
+ </table></div>
+ <div class="note" id="jobnote"></div>
+ <p class="sub" style="margin-bottom:0">The query behind the table:</p>
+<pre>SELECT  r.roof_type,
+        COUNT(*)                                        AS jobs,
+        AVG(j.contract_price)                           AS avg_price,
+        AVG(j.estimated_cost)                           AS est_cost,
+        AVG(j.actual_cost)                              AS actual_cost,
+        ROUND(100.0 * (AVG(j.actual_cost) - AVG(j.estimated_cost))
+              / AVG(j.estimated_cost), 1)               AS overrun_pct,
+        ROUND(100.0 * (AVG(j.contract_price) - AVG(j.actual_cost))
+              / AVG(j.contract_price), 1)               AS margin_pct
+FROM    jobs j
+JOIN    roof_types r ON r.id = j.roof_type_id
+WHERE   j.status = 'completed'
+  AND   j.completed_at &gt;= '2026-01-01'
+GROUP BY r.roof_type
+ORDER BY margin_pct DESC;</pre>
+</section>
+</main>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var usd=function(n){return "$"+Math.round(n).toLocaleString("en-US")};
+
+/* 1. Funnel */
+var stages=[["Phone inquiries",412],["Site inspections",238],["Estimates sent",171],["Signed contracts",96]];
+var fun=$("fun"),worst=0,wi=1;
+stages.forEach(function(s,i){
+  var pct=s[1]/stages[0][1]*100,leak=false,drop="";
+  if(i>0){var d=100-s[1]/stages[i-1][1]*100;drop=stages[i-1][1]-s[1]+" lost ("+d.toFixed(1)+"%)";if(d>worst){worst=d;wi=i}}
+  var row=document.createElement("div");row.className="f";row.dataset.i=i;
+  row.innerHTML='<div>'+s[0]+'</div><div class="bar" style="width:'+Math.max(pct,12)+'%">'+s[1]+'</div>'+(i>0?'<div class="drop">'+drop+'</div>':'');
+  fun.appendChild(row);
+});
+fun.children[wi].classList.add("leak");
+$("funnote").innerHTML="Biggest leak by rate: <b>"+stages[wi-1][0].toLowerCase()+" → "+stages[wi][0].toLowerCase()+"</b>, where "+worst.toFixed(1)+"% of homeowners drop out. Overall, "+(stages[3][1]/stages[0][1]*100).toFixed(1)+"% of calls become paid contracts.";
+
+var leads=[
+["James Holloway","james.holloway84@gmail.com","Dallas, TX","Mon 9:42 AM CST","Signed contract"],
+["Tyler Brennan","tbrennan@outlook.com","Austin, TX","Mon 1:15 PM CST","Estimate sent"],
+["Robert Delgado","rob.delgado@yahoo.com","Houston, TX","Tue 8:30 AM CST","Site inspection"],
+["Kevin Marshall","kmarshall72@gmail.com","Oklahoma City, OK","Tue 4:05 PM CST","Phone inquiry"],
+["Brandon Whitaker","bwhitaker@icloud.com","Denver, CO","Wed 10:20 AM MST","Estimate sent"],
+["Jacob Sullivan","jake.sullivan@gmail.com","Phoenix, AZ","Wed 2:48 PM MST","Signed contract"],
+["Ethan Caldwell","ethan.caldwell@proton.me","Fort Worth, TX","Thu 11:10 AM CST","Site inspection"],
+["Michael Navarro","mnavarro91@gmail.com","San Antonio, TX","Thu 3:37 PM CST","Phone inquiry"]];
+var order=["All","Phone inquiry","Site inspection","Estimate sent","Signed contract"],cur="All";
+function drawLeads(){
+  $("leads").innerHTML=leads.filter(function(l){return cur==="All"||l[4]===cur}).map(function(l){
+    return "<tr>"+l.map(function(c){return "<td>"+c+"</td>"}).join("")+"</tr>"}).join("");
+  Array.prototype.forEach.call($("chips").children,function(b){b.setAttribute("aria-pressed",b.textContent===cur)});
+}
+order.forEach(function(o){var b=document.createElement("button");b.textContent=o;b.onclick=function(){cur=o;drawLeads()};$("chips").appendChild(b)});
+drawLeads();
+
+/* 2. Marketing ROI */
+var ch=[["Google Ads",18400,142,31],["Facebook Ads",12900,118,14],["Yelp",6200,47,9],["HomeAdvisor",9800,63,12],["Customer referrals",1500,42,30]];
+var V=14200;
+ch.forEach(function(c){c.cpc=c[1]/c[3];c.rev=c[3]*V/c[1]});
+ch.sort(function(a,b){return a.cpc-b.cpc});
+var paid=ch.filter(function(c){return c[0]!=="Customer referrals"});
+var bp=paid.reduce(function(a,b){return a.cpc<b.cpc?a:b}),wp=paid.reduce(function(a,b){return a.cpc>b.cpc?a:b});
+$("roirows").innerHTML=ch.map(function(c){
+  var cls=c===bp?"best":c===wp?"worst":"";
+  return "<tr><td>"+c[0]+"</td><td class='n'>"+usd(c[1])+"</td><td class='n'>"+c[2]+"</td><td class='n'>"+c[3]+"</td><td class='n "+cls+"'>"+usd(c.cpc)+"</td><td class='n "+cls+"'>$"+c.rev.toFixed(1)+"</td></tr>"}).join("");
+$("roinote").innerHTML="Among paid channels, <b>"+bp[0]+"</b> wins at "+usd(bp.cpc)+" per contract. <b>"+wp[0]+"</b> costs "+usd(wp.cpc)+", "+(wp.cpc/bp.cpc).toFixed(1)+"× more. Move budget from "+wp[0]+" to "+bp[0]+" and keep investing in referrals.";
+
+/* 3. Job profitability */
+var jb=[["Asphalt shingle",41,11800,7900,8100],["Metal standing seam",18,24500,15800,16400],["Tile",12,31000,20500,24900],["Flat TPO",15,16200,10400,11900],["Cedar shake",10,27800,17900,22100]];
+jb.forEach(function(j){j.ov=(j[4]-j[3])/j[3]*100;j.m=(j[2]-j[4])/j[2]*100});
+jb.sort(function(a,b){return b.m-a.m});
+$("jobrows").innerHTML=jb.map(function(j,i){
+  var cls=i===0?"best":i===jb.length-1?"worst":"";
+  return "<tr><td>"+j[0]+"</td><td class='n'>"+j[1]+"</td><td class='n'>"+usd(j[2])+"</td><td class='n'>"+usd(j[3])+"</td><td class='n'>"+usd(j[4])+"</td><td class='n'>+"+j.ov.toFixed(1)+"%</td><td class='n "+cls+"'>"+j.m.toFixed(1)+"%</td><td><span class='tbar' style='width:"+(j.m*3)+"px'></span></td></tr>"}).join("");
+var big=jb.reduce(function(a,b){return a.ov>b.ov?a:b});
+$("jobnote").innerHTML="<b>"+jb[0][0]+"</b> is the most profitable service at "+jb[0].m.toFixed(1)+"%. <b>"+big[0]+"</b> overruns its estimate by "+big.ov.toFixed(1)+"%, so its quotes need a higher materials and labor buffer.";
+</script>
+</body>
+</html>
